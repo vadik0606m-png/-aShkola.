@@ -9,7 +9,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Unpack project
-        run: if [ -f project.tar.gz ]; then tar xzf project.tar.gz; fi
+        run: if [ -f project.zip ]; then unzip -o project.zip; fi
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
@@ -22,3 +22,4 @@ jobs:
         with:
           name: MoyaShkola-apk
           path: app/build/outputs/apk/debug/app-debug.apk
+          
